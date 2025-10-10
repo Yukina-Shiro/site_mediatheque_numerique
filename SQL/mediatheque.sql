@@ -42,7 +42,8 @@ CREATE TABLE Livre (
 CREATE TABLE Auteur (
     id_auteur INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
-    prenom VARCHAR(100)
+    prenom VARCHAR(100),
+    UNIQUE(nom, prenom)
 );
 
 -- ======================
@@ -80,6 +81,7 @@ CREATE TABLE Film (
     pays VARCHAR(100),
     langue VARCHAR(50),
     sous_titre VARCHAR(50),
+    couleur BOOLEAN,
     disponible BOOLEAN DEFAULT TRUE
 );
 
@@ -89,7 +91,8 @@ CREATE TABLE Film (
 CREATE TABLE Acteur (
     id_acteur INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
-    prenom VARCHAR(100)
+    prenom VARCHAR(100),
+    UNIQUE(nom, prenom)
 );
 
 -- ======================
@@ -113,6 +116,27 @@ CREATE TABLE FilmGenre (
     PRIMARY KEY (id_film, id_genre),
     FOREIGN KEY (id_film) REFERENCES Film(id_film) ON DELETE CASCADE,
     FOREIGN KEY (id_genre) REFERENCES Genre(id_genre) ON DELETE CASCADE
+);
+
+-- ======================
+-- Table Realisateur
+-- ======================
+CREATE TABLE Realisateur (
+    id_realisateur INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100),
+    UNIQUE(nom, prenom)
+);
+
+-- ======================
+-- Table FilmRealisateur (N–N)
+-- ======================
+CREATE TABLE FilmRealisateur (
+    id_film INT NOT NULL,
+    id_realisateur INT NOT NULL,
+    PRIMARY KEY (id_film, id_realisateur),
+    FOREIGN KEY (id_film) REFERENCES Film(id_film) ON DELETE CASCADE,
+    FOREIGN KEY (id_realisateur) REFERENCES Realisateur(id_realisateur) ON DELETE CASCADE
 );
 
 -- ======================
@@ -140,14 +164,11 @@ CREATE TABLE Evaluation (
     note INT CHECK (note BETWEEN 1 AND 5),
     critique TEXT,
     date_evaluation DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE
+    FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
+    UNIQUE (id_utilisateur, type_ressource, id_ressource)
 );
 
--- ======================
--- Contrainte UNIQUE pour Evaluation
--- ======================
-ALTER TABLE Evaluation
-ADD CONSTRAINT unique_evaluation UNIQUE (id_utilisateur, type_ressource, id_ressource);
+
 
 -- ======================
 -- INDEX pour optimisation
@@ -176,6 +197,11 @@ CREATE INDEX idx_filmgenre_id_genre ON FilmGenre(id_genre);
 -- FilmActeur
 CREATE INDEX idx_filmacteur_film ON FilmActeur(id_film);
 CREATE INDEX idx_filmacteur_acteur ON FilmActeur(id_acteur);
+
+-- FilmRealisateur
+CREATE INDEX idx_film_realisateur ON FilmRealisateur(id_film);
+CREATE INDEX idx_realisateur_film ON FilmRealisateur(id_realisateur);
+
 
 -- Emprunt
 CREATE INDEX idx_emprunt_utilisateur ON Emprunt(id_utilisateur);
