@@ -29,6 +29,7 @@ CREATE TABLE Livre (
     annee_publication YEAR,
     prix DECIMAL(10,2),
     nb_pages INT,
+    image_couverture VARCHAR(500),
     theme VARCHAR(100),
     pays VARCHAR(100),
     langue VARCHAR(50),
@@ -82,6 +83,10 @@ CREATE TABLE Film (
     langue VARCHAR(50),
     sous_titre VARCHAR(50),
     couleur BOOLEAN,
+    image_affiche VARCHAR(500),     -- image d’affiche
+    bande_annonce VARCHAR(500),     -- lien vers la bande-annonce (YouTube, fichier, etc.)
+    duree float,                      -- durée en minutes
+    age_requis INT NULL,     
     disponible BOOLEAN DEFAULT TRUE
 );
 
@@ -166,6 +171,30 @@ CREATE TABLE Evaluation (
     date_evaluation DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
     UNIQUE (id_utilisateur, type_ressource, id_ressource)
+);
+
+-- ======================
+-- Table Favoris N-N
+-- ======================
+CREATE TABLE Favoris (
+    id_utilisateur INT NOT NULL,
+    type_ressource ENUM('livre', 'film') NOT NULL,
+    id_ressource INT NOT NULL,
+    date_ajout DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_utilisateur, type_ressource, id_ressource),
+    FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE
+);
+
+-- ======================
+-- Table Favoris N-N
+-- ======================
+CREATE TABLE ListeAVoir (
+    id_utilisateur INT NOT NULL,
+    id_film INT NOT NULL,
+    date_ajout DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_utilisateur, id_film),
+    FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
+    FOREIGN KEY (id_film) REFERENCES Film(id_film) ON DELETE CASCADE
 );
 
 
