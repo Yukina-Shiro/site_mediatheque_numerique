@@ -1,0 +1,109 @@
+/* ===== Scroll Section ===== */
+
+.scroll-wrapper {
+  position: relative;
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #00aaff #000;
+}
+
+.container::-webkit-scrollbar {
+  height: 8px;
+}
+.container::-webkit-scrollbar-thumb {
+  background: #00aaff;
+  border-radius: 10px;
+}
+.container::-webkit-scrollbar-track {
+  background: #000;
+}
+
+/* ===== Scroll Buttons ===== */
+
+.scroll-btn {
+  background: linear-gradient(45deg, #001a33, #004080);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+  position: absolute;
+  z-index: 10;
+}
+
+.scroll-btn:hover {
+  background: linear-gradient(45deg, #007bff, #00ccff);
+  transform: scale(1.1);
+}
+
+.scroll-btn.left {
+  left: -60px;
+}
+
+.scroll-btn.right {
+  right: -60px;
+}
+
+/* ===== Cards ===== */
+
+.card {
+  flex: 0 0 auto;
+  width: 350px;
+  height: 500px;
+  perspective: 800px;
+  position: relative;
+  transition: transform 1500ms;
+  transform-style: preserve-3d;
+}
+
+.contSolo:hover >  .card {
+  cursor: pointer;
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  height: 100%;
+  width: 100%;
+  border-radius: 2rem;
+  box-shadow: 0 0 5px 2px rgba(50, 50, 50, 0.25);
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.front {
+  background-size: cover;
+  background-position: center;
+}
+
+.back {
+  background-color: #3a3a3a;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(45deg, blue, black);
+}
+
+.back button {
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}

@@ -3,14 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Connexion" />
+    <meta name="description" content="Inscription" />
     <meta name="author" content="E.Saunier, H.Reda, F.Adame" />
-    <title>Connexion</title>
+    <title>Inscription</title>
     <link rel="stylesheet" type="text/css" href="../css/style.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/style.css" />
   </head>
   <body>
     <header>
-      <h1>Connexion</h1>
+      <h1>Inscription</h1>
     </header>
     <section>
       <form action="/login" method="POST" class="login-form">
@@ -36,7 +37,18 @@
             />
         </label>
 
-        <button type="submit" class="connexion-submit">Se connecter</button>
+        <label class="form-item" for="password">
+            Confirmez votre mot de passe :
+            <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                required 
+                placeholder="Confirmez votre mot de passe"
+            />
+        </label>
+
+        <button type="submit" class="connexion-submit">S'inscrire</button>
       </form>
     </section>
     </main>

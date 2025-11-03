@@ -203,67 +203,6 @@ nav a:hover {
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* --- STYLES DU FORMULAIRE DE CONNEXION --- */
-
-.login-container {
-  max-width: 25rem;
-  margin: 4rem auto;
-  padding: 1.5rem;
-  border: 1px solid var(--accent-color);
-  border-radius: 0.5rem;
-  background-color: rgba(0, 0, 0, 0.7);
-  box-shadow: 0 0 1.25rem var(--accent-color);
-}
-
-.login-container h2 {
-  text-align: center;
-  color: var(--text-color);
-  margin-bottom: 1.5rem;
-}
-
-/* Nouveau style pour l'élément label/item (moins de div) */
-.login-form .form-item {
-  display: block;
-  margin-bottom: 1rem;
-  color: var(--text-color);
-  font-size: 1rem;
-}
-
-/* Style des champs de saisie */
-.login-form .form-item input {
-  width: 100%;
-  padding: 0.625rem;
-  border: 1px solid var(--accent-color);
-  border-radius: 0.3rem;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  box-sizing: border-box;
-  font-size: 1rem;
-  outline: none;
-  margin-top: 0.25rem;
-}
-
-/* Style du bouton de soumission (réduit et centré) */
-.connexion-submit {
-  display: block;
-  width: 15rem; /* Largeur réduite */
-  margin: 1.5rem auto 0; /* Centrage horizontal (auto) et marge supérieure */
-
-  background-color: transparent;
-  border: 1px solid var(--accent-color);
-  color: var(--accent-color);
-  padding: 0.75rem;
-  border-radius: 0.3125rem;
-  cursor: pointer;
-  transition: 0.3s;
-  font-size: 1rem;
-  font-weight: bold;
-}
-
-.connexion-submit:hover {
-  background-color: var(--accent-color);
-  color: var(--bg-color);
-}
 
 /* === Responsive === */
 @media (max-width: 900px) {
