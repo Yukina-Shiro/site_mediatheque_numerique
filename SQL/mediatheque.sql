@@ -26,7 +26,7 @@ CREATE TABLE Livre (
     id_livre INT AUTO_INCREMENT PRIMARY KEY,
     titre VARCHAR(255) NOT NULL,
     editeur VARCHAR(255),
-    annee_publication YEAR,
+    annee_publication INT,
     prix DECIMAL(10,2),
     nb_pages INT,
     image_couverture VARCHAR(500),
@@ -85,7 +85,7 @@ CREATE TABLE Film (
     couleur BOOLEAN,
     image_affiche VARCHAR(500),     -- image d’affiche
     bande_annonce VARCHAR(500),     -- lien vers la bande-annonce (YouTube, fichier, etc.)
-    duree float,                      -- durée en minutes
+    duree INT,                      -- durée en minutes
     age_requis INT NULL,     
     disponible BOOLEAN DEFAULT TRUE
 );
@@ -144,19 +144,7 @@ CREATE TABLE FilmRealisateur (
     FOREIGN KEY (id_realisateur) REFERENCES Realisateur(id_realisateur) ON DELETE CASCADE
 );
 
--- ======================
--- Table Emprunt
--- ======================
-CREATE TABLE Emprunt (
-    id_emprunt INT AUTO_INCREMENT PRIMARY KEY,
-    id_utilisateur INT NOT NULL,
-    type_ressource ENUM('livre', 'film') NOT NULL,
-    id_ressource INT NOT NULL,
-    date_emprunt DATE NOT NULL,
-    date_retour_prevu DATE,
-    date_retour_effectif DATE,
-    FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE
-);
+
 
 -- ======================
 -- Table Evaluation
@@ -186,7 +174,7 @@ CREATE TABLE Favoris (
 );
 
 -- ======================
--- Table Favoris N-N
+-- Table ListeAVoir N-N
 -- ======================
 CREATE TABLE ListeAVoir (
     id_utilisateur INT NOT NULL,
@@ -240,3 +228,25 @@ CREATE INDEX idx_emprunt_ressource ON Emprunt(id_ressource);
 CREATE INDEX idx_eval_utilisateur ON Evaluation(id_utilisateur);
 CREATE INDEX idx_eval_ressource ON Evaluation(id_ressource);
 CREATE INDEX idx_eval_date ON Evaluation(date_evaluation);
+
+
+-- ======================
+-- TRIGGERS
+-- ======================
+
+
+-- Etoiles 
+DELIMITER $$
+
+CREATE TRIGGER trg_check_note_insert
+BEFORE INSERT ON Evaluation
+FOR EACH ROW
+BEGIN
+    IF NEW.note < 1 OR NEW.note > 5 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'La note doit être entre 1 et 5';
+    END IF;
+END$$
+
+DELIMITER ;
+

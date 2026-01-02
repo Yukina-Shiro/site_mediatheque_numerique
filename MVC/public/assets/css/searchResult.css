@@ -1,0 +1,22 @@
+/* ===== Placement des cartes (mode album) ===== */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  padding: 30px;
+  justify-items: center;
+}
+
+/* conteneur individuel de carte */
+.contSolo {
+  display: flex;
+  justify-content: center;
+}
+
+.section-title {
+  grid-column: 1 / -1;
+  margin: 20px 0 10px;
+}
+
+

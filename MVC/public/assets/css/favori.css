@@ -1,0 +1,182 @@
+/* ===============================
+   PAGE FAVORIS
+================================ */
+
+.page-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin: 2rem 0;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+  font-size: 1.2rem;
+  margin: 4rem 0;
+}
+
+.favoris-list {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Carte favori */
+.favori-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.favori-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(75, 192, 255, 0.3);
+  border-color: var(--accent-color);
+}
+
+/* Image */
+.favori-image {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+}
+
+.favori-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.favori-card:hover .favori-image img {
+  transform: scale(1.05);
+}
+
+/* Infos */
+.favori-info {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.favori-info h2 {
+  font-size: 1.3rem;
+  margin: 0 0 1rem 0;
+  color: white;
+  text-align: left;
+}
+
+.favori-meta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.type-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.type-badge.film {
+  background: rgba(75, 192, 255, 0.2);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+}
+
+.type-badge.livre {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  border: 1px solid #ffc107;
+}
+
+.year {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.duration {
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+/* Actions */
+.favori-actions {
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-detail,
+.btn-remove {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-detail {
+  background: linear-gradient(135deg, var(--accent-color), #3a9fd8);
+  color: white;
+}
+
+.btn-detail:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(75, 192, 255, 0.4);
+}
+
+.btn-remove {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.btn-remove:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: #f87171;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .favoris-list {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .favori-image {
+    height: 350px;
+  }
+
+  .favori-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .favoris-list {
+    grid-template-columns: 1fr;
+  }
+}
