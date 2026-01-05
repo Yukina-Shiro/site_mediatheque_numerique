@@ -9,6 +9,7 @@ CREATE TABLE Utilisateur (
     mot_de_passe VARCHAR(255) NOT NULL,
     role ENUM('utilisateur', 'bibliothecaire', 'admin') DEFAULT 'utilisateur',
     date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP
+    
 );
 
 -- ======================

@@ -1,0 +1,479 @@
+/* ===============================
+   PAGE TOP 5
+================================ */
+
+/* Header de la page */
+.page-header {
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.15) 0%, transparent 100%);
+}
+
+.page-title {
+  font-size: 3.5rem;
+  margin: 0;
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+.page-subtitle {
+  font-size: 1.3rem;
+  color: #aaa;
+  margin: 1rem 0 0;
+}
+
+/* ===== STATISTIQUES ===== */
+.stats-section {
+  max-width: 1400px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+  border-color: rgba(255, 215, 0, 0.6);
+}
+
+.stat-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffd700;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== SECTIONS TOP ===== */
+.top-section {
+  margin: 4rem 0;
+  padding: 0 2rem;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: white;
+  margin-bottom: 2rem;
+  padding-left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-title .icon {
+  font-size: 2.8rem;
+}
+
+.no-content {
+  text-align: center;
+  color: #888;
+  font-size: 1.2rem;
+  padding: 3rem;
+}
+
+/* ===== SCROLL WRAPPER ===== */
+.scroll-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ===== CARDS CONTAINER ===== */
+.cards-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #ffd700 rgba(255, 255, 255, 0.1);
+  flex: 1;
+}
+
+.cards-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.cards-container::-webkit-scrollbar-thumb {
+  background: #ffd700;
+  border-radius: 10px;
+}
+
+.cards-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+/* ===== BOUTONS DE SCROLL ===== */
+.scroll-btn {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #000;
+  border: none;
+  font-size: 2rem;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  transition: opacity 0.3s, box-shadow 0.3s;
+  z-index: 10;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.scroll-btn:hover {
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+}
+
+.scroll-btn:active {
+  opacity: 0.7;
+}
+
+.scroll-btn span {
+  font-weight: 700;
+}
+
+/* ===== CARDS ===== */
+.contSolo {
+  flex: 0 0 auto;
+  width: 350px;
+  height: 500px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  perspective: 800px;
+  position: relative;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+/* Effet de flip sans zoom */
+.contSolo:hover > .card {
+  cursor: pointer;
+  transform: rotateY(180deg);
+}
+
+/* Badge de classement */
+.rank-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #000;
+  font-size: 1.5rem;
+  font-weight: 900;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+  border: 3px solid #fff;
+  pointer-events: none;
+}
+
+.rank-badge.rank-1 {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  box-shadow: 0 5px 30px rgba(255, 215, 0, 0.8);
+}
+
+.rank-badge.rank-2 {
+  background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+}
+
+.rank-badge.rank-3 {
+  background: linear-gradient(135deg, #cd7f32, #e69d5c);
+}
+
+.front,
+.back {
+  height: 100%;
+  width: 100%;
+  border-radius: 2rem;
+  box-shadow: 0 0 5px 2px rgba(50, 50, 50, 0.25);
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+/* Face avant */
+.front {
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+.front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, transparent 70%);
+  border-radius: 2rem;
+}
+
+.card-overlay {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  width: 100%;
+}
+
+.card-title {
+  font-size: 1.6rem;
+  color: white;
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.card-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rating-score {
+  font-size: 2.5rem;
+  color: #ffd700;
+  font-weight: 900;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.stars {
+  font-size: 1.3rem;
+}
+
+.rating-count {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* Face arrière */
+
+.back.book-back {
+  background: linear-gradient(135deg, #1a0f00, #4d3000);
+}
+
+.back-rank {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+  margin-bottom: 0.5rem;
+}
+
+.back h3 {
+  font-size: 1rem;
+  text-align: center;
+  margin: 0;
+  color: white;
+}
+
+
+
+
+/* Box de notation */
+.rating-box {
+  background: rgba(255, 215, 0, 0.15);
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.rating-main {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.rating-stars {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.rating-info {
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.card-info span {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.4rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-voir-plus {
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+}
+
+.btn-voir-plus:hover {
+  background: linear-gradient(135deg, #ffed4e, #ffd700);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+}
+
+.btn-voir-plus:active {
+  transform: translateY(0);
+}
+
+/* Lien actif dans la nav */
+nav a.active {
+  color: #ffd700;
+  border-bottom: 2px solid #ffd700;
+  padding-bottom: 0.25rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .scroll-wrapper {
+    gap: 0.5rem;
+  }
+
+  .scroll-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+
+  .contSolo {
+    width: 300px;
+    height: 450px;
+  }
+
+  .stats-container {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2.5rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .scroll-btn {
+    display: none;
+  }
+
+  .cards-container {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .contSolo {
+    width: 280px;
+    height: 420px;
+  }
+
+  .top-section {
+    padding: 0 1rem;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    padding: 2rem 1rem 1rem;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .page-subtitle {
+    font-size: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    padding-left: 0;
+  }
+
+  .contSolo {
+    width: 250px;
+    height: 380px;
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+  }
+
+  .back h3 {
+    font-size: 1.5rem;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}

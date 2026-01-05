@@ -152,9 +152,16 @@
                             <span>❤</span> Favoris
                         </button>
                     </form>
-                    <button class="btn-secondary">
-                        <span>+</span> Ma liste
-                    </button>
+                    <form method="POST"
+                        action="<?= BASE_PATH ?>/index.php?controller=liste&action=add"
+                        style="display:inline;">
+                        
+                        <input type="hidden" name="id" value="<?= $film['id_film'] ?>">
+
+                        <button type="submit" class="btn-secondary">
+                            ➕ Ma liste
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -288,6 +295,16 @@
     <section class="reviews-section">
         <h2>Avis des spectateurs</h2>
 
+        <?php
+        // Vérifier si l'utilisateur est connecté et a déjà donné un avis
+        $userReview = null;
+        if (isset($_SESSION['user'])) {
+            require_once __DIR__ . '/../models/Review.php';
+            $reviewModel = new Review();
+            $userReview = $reviewModel->getUserReview($_SESSION['user']['id'], 'film', $film['id_film']);
+        }
+        ?>
+
         <?php if (!empty($avis)): ?>
             <div class="reviews-container">
                 <?php foreach ($avis as $review): ?>
@@ -315,27 +332,78 @@
             <p class="no-reviews">Aucun avis pour le moment. Soyez le premier à donner votre avis !</p>
         <?php endif; ?>
 
-        <!-- Formulaire d'ajout d'avis (si connecté) -->
-        <div class="add-review">
-            <h3>Donnez votre avis</h3>
-            <form method="POST" action="<?= BASE_PATH ?>/index.php?controller=review&action=add">
-                <input type="hidden" name="id_film" value="<?= (int)$film['id_film'] ?>">
-                
-                <div class="rating-input">
-                    <label>Votre note :</label>
-                    <div class="stars-input">
-                        <?php for ($i = 5; $i >= 1; $i--): ?>
-                            <input type="radio" name="note" value="<?= $i ?>" id="star<?= $i ?>" required>
-                            <label for="star<?= $i ?>">★</label>
-                        <?php endfor; ?>
-                    </div>
-                </div>
+        <!-- Messages flash -->
+        <?php if (isset($_SESSION['success'])): ?>
+            <div class="alert alert-success">
+                <?= htmlspecialchars($_SESSION['success']) ?>
+                <?php unset($_SESSION['success']); ?>
+            </div>
+        <?php endif; ?>
 
-                <textarea name="critique" placeholder="Votre critique (optionnel)" rows="5"></textarea>
+        <?php if (isset($_SESSION['error'])): ?>
+            <div class="alert alert-error">
+                <?= htmlspecialchars($_SESSION['error']) ?>
+                <?php unset($_SESSION['error']); ?>
+            </div>
+        <?php endif; ?>
+
+        <!-- Formulaire d'ajout d'avis -->
+        <?php if (isset($_SESSION['user'])): ?>
+            <div class="add-review">
+                <h3><?= $userReview ? 'Modifier votre avis' : 'Donnez votre avis' ?></h3>
                 
-                <button type="submit" class="btn-submit">Publier mon avis</button>
-            </form>
-        </div>
+                <form method="POST" action="<?= BASE_PATH ?>/index.php?controller=review&action=add">
+                    <input type="hidden" name="type" value="film">
+                    <input type="hidden" name="id_film" value="<?= (int)$film['id_film'] ?>">
+                    
+                    <div class="rating-input">
+                        <label>Votre note :</label>
+                        <div class="stars-input">
+                            <?php for ($i = 5; $i >= 1; $i--): ?>
+                                <input 
+                                    type="radio" 
+                                    name="note" 
+                                    value="<?= $i ?>" 
+                                    id="star<?= $i ?>" 
+                                    <?= ($userReview && $userReview['note'] == $i) ? 'checked' : '' ?>
+                                    required
+                                >
+                                <label for="star<?= $i ?>">★</label>
+                            <?php endfor; ?>
+                        </div>
+                    </div>
+
+                    <textarea 
+                        name="critique" 
+                        placeholder="Votre critique (optionnel)" 
+                        rows="5"
+                    ><?= $userReview ? htmlspecialchars($userReview['critique']) : '' ?></textarea>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <?= $userReview ? 'Modifier mon avis' : 'Publier mon avis' ?>
+                        </button>
+                        
+                        <?php if ($userReview): ?>
+                            <a 
+                                href="<?= BASE_PATH ?>/index.php?controller=review&action=delete&type=film&id=<?= $film['id_film'] ?>"
+                                class="btn-delete"
+                                onclick="return confirm('Supprimer votre avis ?')"
+                            >
+                                Supprimer mon avis
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </form>
+            </div>
+        <?php else: ?>
+            <div class="login-prompt">
+                <p>Vous devez être connecté pour donner votre avis.</p>
+                <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=login" class="btn-primary">
+                    Se connecter
+                </a>
+            </div>
+        <?php endif; ?>
     </section>
 
 </main>

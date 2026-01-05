@@ -1,0 +1,91 @@
+.page-title {
+  text-align: center;
+  font-size: 2.4rem;
+  margin: 2rem 0;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+  margin-top: 4rem;
+}
+
+.liste-grid {
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.liste-card {
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.liste-card:hover {
+  transform: translateY(-6px);
+}
+
+.liste-image {
+  height: 360px;
+}
+
+.liste-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.liste-info {
+  padding: 1rem;
+}
+
+.liste-info h2 {
+  font-size: 1.2rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.meta {
+  color: #aaa;
+  font-size: 0.85rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.liste-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.btn-view {
+  flex: 1;
+  background: #3b82f6;
+  color: white;
+  text-align: center;
+  padding: 0.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-remove {
+  flex: 1;
+  background: #7f1d1d;
+  color: #fecaca;
+  text-align: center;
+  padding: 0.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-view:hover,
+.btn-remove:hover {
+  opacity: 0.85;
+}
