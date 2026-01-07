@@ -50,7 +50,7 @@
             <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=users" class="btn btnUsers">
                 👥 Users
             </a>
-            <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=bd" class="btn btnBD">
+            <a href="<?= BASE_PATH ?>/index.php?controller=bd" class="btn btnBD">
                 📚 BD
             </a>
         <?php endif; ?>
@@ -83,10 +83,10 @@
   </form>
 
   <nav id="nav">
-    <a href="#">Nouveautés</a>
-    <a href="#">Top</a>
-    <a href="#">Sélection</a>
-    <a href="#">Catalogue</a>
+    <a href="<?= BASE_PATH ?>/index.php?controller=nouveaute">Nouveautés</a>
+    <a href="<?= BASE_PATH ?>/index.php?controller=top">Top</a>
+    <a href="<?= BASE_PATH ?>/index.php?controller=selection">Sélection</a>
+    <a href="<?= BASE_PATH ?>/index.php?controller=catalogue">Catalogue</a>
   </nav>
 
 </header>

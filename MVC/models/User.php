@@ -20,6 +20,7 @@ class User
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
+
 public function create(string $nom, string $prenom, string $email, string $hash): void
 {
     $stmt = $this->pdo->prepare(

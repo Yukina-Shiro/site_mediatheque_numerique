@@ -8,7 +8,8 @@ CREATE TABLE Utilisateur (
     email VARCHAR(255) UNIQUE NOT NULL,
     mot_de_passe VARCHAR(255) NOT NULL,
     role ENUM('utilisateur', 'bibliothecaire', 'admin') DEFAULT 'utilisateur',
-    date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP
+    date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP,
+    banni BOOLEAN DEFAULT false
     
 );
 

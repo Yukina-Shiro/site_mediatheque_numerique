@@ -79,3 +79,13 @@ button:hover {
 .switch a:hover {
     text-decoration: underline;
 }
+
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #f5c6cb;
+}

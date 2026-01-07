@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/searchResult.css?v=999999">
 
 </head>
+
+
 <header>
 
   <div class="header-top">
@@ -58,7 +60,7 @@
             <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=users" class="btn btnUsers">
                 👥 Users
             </a>
-            <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=bd" class="btn btnBD">
+            <a href="<?= BASE_PATH ?>/index.php?controller=bd" class="btn btnBD">
                 📚 BD
             </a>
         <?php endif; ?>

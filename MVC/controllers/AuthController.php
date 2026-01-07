@@ -47,6 +47,12 @@ class AuthController
             exit;
         }
 
+        if ($user['banni'] == 1) {
+            $_SESSION['error'] = 'Votre compte a été banni. a jamais ';
+            header('Location: index.php?controller=auth&action=login');
+            exit;
+        }
+
         // ✅ CONNEXION OK
         $_SESSION['user'] = [
             'id' => $user['id_utilisateur'],

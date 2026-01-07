@@ -5,9 +5,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notre Sélection 2025 - Coups de Cœur</title>
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/selection.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/global.css">
 </head>
+
+<header>
+
+  <div class="header-top">
+    <a href="<?= BASE_PATH ?>/index.php?controller=home" class="logo">
+        <img src="<?= BASE_PATH ?>/assets/img/logo/GoonFlix.png" alt="Logo">
+    </a>
+
+
+
+    <!-- ############ bouton a droites ################# -->
+
+    <div class="user-actions">
+
+    <?php if (!isset($_SESSION['user'])): ?>
+
+        <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=login" class="btn connexion">
+            Connexion
+        </a>
+        <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=register" class="btn inscription">
+            Inscription
+        </a>
+
+    <?php else: ?>
+
+        <?php $role = $_SESSION['user']['role']; ?>
+
+        <?php if ($role === 'utilisateur'): ?>
+            <a href="<?= BASE_PATH ?>/index.php?controller=favori" class="btn btnFavoris">
+                ❤ Favoris
+            </a>
+            <a href="<?= BASE_PATH ?>/index.php?controller=liste" class="btn btnList">
+                ➕ Ma liste
+            </a>
+
+        <?php elseif ($role === 'bibliothecaire'): ?>
+            <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=bd" class="btn btnBD">
+                📚 BD
+            </a>
+
+        <?php elseif ($role === 'admin'): ?>
+            <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=users" class="btn btnUsers">
+                👥 Users
+            </a>
+            <a href="<?= BASE_PATH ?>/index.php?controller=bd" class="btn btnBD">
+                📚 BD
+            </a>
+        <?php endif; ?>
+
+        <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=logout" class="btn btnLogout">
+            Déconnexion
+        </a>
+
+    <?php endif; ?>
+
+    </div>
+
+
+
+
+
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+
+
+  <form class="search-header" method="GET" action="../public/index.php">
+    <input type="text" name="searchTerm" placeholder="Rechercher...">
+    <input type="hidden" name="controller" value="search">
+
+  </form>
+
+  <nav id="nav">
+    <a href="<?= BASE_PATH ?>/index.php?controller=nouveaute">Nouveautés</a>
+    <a href="<?= BASE_PATH ?>/index.php?controller=top">Top</a>
+    <a href="<?= BASE_PATH ?>/index.php?controller=selection">Sélection</a>
+    <a href="<?= BASE_PATH ?>/index.php?controller=catalogue">Catalogue</a>
+  </nav>
+
+</header>
+
 <body>
-    <div class="container">
+   <main>
+     <div class="container">
         <div class="header">
             <h1>✨ Notre Sélection 2026 ✨</h1>
             <p>Découvrez nos coups de cœur de l'année</p>
@@ -188,5 +275,6 @@
             <?php endif; ?>
         </div>
     </div>
+   </main>
 </body>
 </html>

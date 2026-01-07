@@ -10,6 +10,13 @@
 <div class="auth-container">
     <h1>Connexion</h1>
 
+    <?php if (isset($_SESSION['error'])): ?>
+        <div class="error-message">
+            <?= htmlspecialchars($_SESSION['error']) ?>
+        </div>
+        <?php unset($_SESSION['error']); ?>
+    <?php endif; ?>
+    
     <form method="POST" action="<?= BASE_PATH ?>/index.php?controller=auth&action=authenticate">
         <div class="field">
             <label>Email</label>
