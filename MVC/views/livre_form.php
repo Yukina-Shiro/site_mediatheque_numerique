@@ -97,8 +97,9 @@
 <div class="form-container">
     <h1><?= isset($livre) ? '✏️ Modifier' : '➕ Ajouter' ?> un livre</h1>
 
-    <form method="POST" action="<?= BASE_PATH ?>/index.php?controller=bd&action=<?= isset($livre) ? 'updateLivre' : 'storeLivre' ?>">
-        
+    <form method="POST" 
+        action="<?= BASE_PATH ?>/index.php?controller=bd&action=<?= isset($livre) ? 'updatelivre' : 'storelivre' ?>" 
+        enctype="multipart/form-data">
         <?php if (isset($livre)): ?>
             <input type="hidden" name="id_livre" value="<?= $livre['id_livre'] ?>">
         <?php endif; ?>
@@ -139,9 +140,20 @@
         </div>
 
         <div class="form-group">
-            <label for="image_couverture">URL de l'image de couverture</label>
-            <input type="url" id="image_couverture" name="image_couverture" 
-                   value="<?= htmlspecialchars($livre['image_couverture'] ?? '') ?>">
+            <label for="image_affiche">couverture du livre (jpg uniquement)</label>
+            <?php if (isset($livre) && !empty($livre['image_couverture'])): ?>
+                <label>couverture actuel du livre : </label>
+                <div class="current-image" style="margin-bottom: 10px;">
+                    <img src="<?= BASE_PATH . '/assets/' . $livre['image_couverture'] ?>" alt="Affiche actuelle" style="max-width: 200px; display: block; margin-bottom: 5px;">
+                    <small>couverture actuelle : <?= htmlspecialchars(basename($film['image_couverture'])) ?></small>
+                </div>
+            <?php endif; ?>
+            <input type="file" id="image_couverture" name="image_couverture" accept="image/jpeg">
+            <small id="file-name" style="display:block; margin-top:5px; color:#333;">
+                Aucun fichier sélectionné
+            </small>
+
+            <small style="display: block; margin-top: 5px; color: #666;">Formats acceptés : jpg uniquement. Laissez vide pour conserver la couverture actuelle.</small>
         </div>
 
         <div class="form-row">
@@ -165,11 +177,7 @@
                        value="<?= htmlspecialchars($livre['langue'] ?? '') ?>">
             </div>
 
-            <div class="form-group">
-                <label for="sous_titre">Sous-titre</label>
-                <input type="text" id="sous_titre" name="sous_titre" 
-                       value="<?= htmlspecialchars($livre['sous_titre'] ?? '') ?>">
-            </div>
+
         </div>
 
         <div class="form-group">
@@ -223,5 +231,20 @@
 </div>
 </main>
 
+
+<script>
+document.getElementById('image_couverture').addEventListener('change', function () {
+    const fileNameSpan = document.getElementById('file-name');
+
+    if (this.files && this.files.length > 0) {
+        fileNameSpan.textContent = 'Fichier choisi : ' + this.files[0].name;
+    } else {
+        fileNameSpan.textContent = 'Aucun fichier sélectionné';
+    }
+});
+</script>
+
+
 </body>
 </html>
+

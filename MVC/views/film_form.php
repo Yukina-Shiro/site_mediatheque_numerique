@@ -97,9 +97,9 @@
 
 <div class="form-container">
     <h1><?= isset($film) ? '✏️ Modifier' : '➕ Ajouter' ?> un film</h1>
-
-    <form method="POST" action="<?= BASE_PATH ?>/index.php?controller=bd&action=<?= isset($film) ? 'updateFilm' : 'storeFilm' ?>">
-        
+    <form method="POST" 
+        action="<?= BASE_PATH ?>/index.php?controller=bd&action=<?= isset($film) ? 'updateFilm' : 'storeFilm' ?>" 
+        enctype="multipart/form-data">
         <?php if (isset($film)): ?>
             <input type="hidden" name="id_film" value="<?= $film['id_film'] ?>">
         <?php endif; ?>
@@ -141,17 +141,24 @@
             </div>
         </div>
 
-        <div class="form-group">
-            <label for="image_affiche">URL de l'affiche</label>
-            <input type="file" id="image_affiche" name="image_affiche" 
-                   value="<?= htmlspecialchars($film['image_affiche'] ?? '') ?>">
-        </div>
 
         <div class="form-group">
-            <label for="bande_annonce">URL de la bande-annonce</label>
-            <input type="url" id="bande_annonce" name="bande_annonce" 
-                   value="<?= htmlspecialchars($film['bande_annonce'] ?? '') ?>">
+            <label for="image_affiche">Affiche du film (jpg uniquement)</label>
+            <?php if (isset($film) && !empty($film['image_affiche'])): ?>
+                <label>affiche actuel du film : </label>
+                <div class="current-image" style="margin-bottom: 10px;">
+                    <img src="<?= BASE_PATH . '/assets/' . $film['image_affiche'] ?>" alt="Affiche actuelle" style="max-width: 200px; display: block; margin-bottom: 5px;">
+                    <small>Affiche actuelle : <?= htmlspecialchars(basename($film['image_affiche'])) ?></small>
+                </div>
+            <?php endif; ?>
+            <input type="file" id="image_affiche" name="image_affiche" accept="image/jpeg">
+            <small id="file-name" style="display:block; margin-top:5px; color:#333;">
+                Aucun fichier sélectionné
+            </small>
+
+            <small style="display: block; margin-top: 5px; color: #666;">Formats acceptés : jpg uniquement. Laissez vide pour conserver l'affiche actuelle.</small>
         </div>
+
 
         <div class="form-row">
             <div class="form-group">
@@ -258,3 +265,15 @@
 
 </body>
 </html>
+
+<script>
+document.getElementById('image_affiche').addEventListener('change', function () {
+    const fileNameSpan = document.getElementById('file-name');
+
+    if (this.files && this.files.length > 0) {
+        fileNameSpan.textContent = 'Fichier choisi : ' + this.files[0].name;
+    } else {
+        fileNameSpan.textContent = 'Aucun fichier sélectionné';
+    }
+});
+</script>
