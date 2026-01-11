@@ -10,10 +10,10 @@ class HomeController
         
         // Récupérer toutes les données pour la page d'accueil
         $featuredFilm = $homeModel->getRandomFeaturedFilm();
-        $latestFilms = $homeModel->getLatestFilms(6);
-        $latestBooks = $homeModel->getLatestBooks(6);
-        $topFilms = $homeModel->getTopRatedFilms(6);
-        $topBooks = $homeModel->getTopRatedBooks(6);
+        $latestFilms = $homeModel->getLatestFilms(5);
+        $latestBooks = $homeModel->getLatestBooks(5);
+        $topFilms = $homeModel->getTopRatedFilms(5);
+        $topBooks = $homeModel->getTopRatedBooks(5);
         $stats = $homeModel->getStats();
         
         // Charger la vue

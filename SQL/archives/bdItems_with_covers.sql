@@ -35,7 +35,7 @@ INSERT INTO Genre (id_genre, nom_genre) VALUES
 -- Utilisateurs (50)
 -- ------------------------
 INSERT INTO Utilisateur (id_utilisateur, nom, prenom, email, mot_de_passe, role, date_inscription) VALUES
-(1,'Halim','Reda','reda@example.com','hash1','admin','2025-08-01 09:00:00'),
+(1,'Halim','Reda','reda@example.com','$2y$10$sXiCueIf0HE7CJ9IlsX2a.SUNPLzk4zY746jFqRy4CshGsGKZYqee','admin','2025-08-01 09:00:00'),
 (2,'Nguyen','Thanh','thanh@example.com','hash2','bibliothecaire','2025-08-02 10:00:00'),
 (3,'Dupont','Sami','sami@example.com','hash3','utilisateur','2025-08-03 11:00:00'),
 (4,'Martin','Lina','lina@example.com','hash4','utilisateur','2025-08-04 12:00:00'),

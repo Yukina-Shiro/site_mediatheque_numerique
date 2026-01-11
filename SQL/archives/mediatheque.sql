@@ -222,10 +222,6 @@ CREATE INDEX idx_film_realisateur ON FilmRealisateur(id_film);
 CREATE INDEX idx_realisateur_film ON FilmRealisateur(id_realisateur);
 
 
--- Emprunt
-CREATE INDEX idx_emprunt_utilisateur ON Emprunt(id_utilisateur);
-CREATE INDEX idx_emprunt_ressource ON Emprunt(id_ressource);
-
 -- Evaluation
 CREATE INDEX idx_eval_utilisateur ON Evaluation(id_utilisateur);
 CREATE INDEX idx_eval_ressource ON Evaluation(id_ressource);

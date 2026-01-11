@@ -74,7 +74,7 @@
 
 /* Stats Section */
 .stats-section {
-    background: #f8f9fa;
+    background: #070a0e;
     padding: 50px 0;
 }
 
@@ -85,7 +85,7 @@
 }
 
 .stat-card {
-    background: white;
+    background: rgb(27, 29, 46);
     padding: 30px;
     border-radius: 10px;
     text-align: center;
