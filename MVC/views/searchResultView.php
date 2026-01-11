@@ -17,6 +17,14 @@
 </head>
 
 
+
+
+
+<div class="search-overlay" id="searchOverlay"></div>
+
+
+<body>
+
 <header>
 
   <div class="header-top">
@@ -52,7 +60,7 @@
             </a>
 
         <?php elseif ($role === 'bibliothecaire'): ?>
-            <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=bd" class="btn btnBD">
+            <a href="<?= BASE_PATH ?>/index.php?controller=bd" class="btn btnBD">
                 📚 BD
             </a>
 
@@ -101,11 +109,6 @@
 
 </header>
 
-
-<div class="search-overlay" id="searchOverlay"></div>
-
-
-<body>
     <main>
 
         <h1 style="text-align:center; margin:20px 0;">

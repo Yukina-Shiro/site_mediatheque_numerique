@@ -503,109 +503,254 @@ class BdController
     }
 
 
-private function handleImageUploadMovies($file, $filmTitle) {
-    // Vérifier si un fichier a été uploadé
-    if (!isset($file) || $file['error'] === UPLOAD_ERR_NO_FILE) {
-        return null; // Pas de fichier uploadé
-    }
-    
-    // Vérifier les erreurs d'upload
-    if ($file['error'] !== UPLOAD_ERR_OK) {
-        throw new Exception("Erreur lors de l'upload du fichier");
-    }
-    
-    // Vérifier que c'est bien une image jpg
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mimeType = finfo_file($finfo, $file['tmp_name']);
-    finfo_close($finfo);
-    
-    if ($mimeType !== 'image/jpeg') {
-        throw new Exception("Le fichier doit être au format jpg");
-    }
-    
-    // Créer un nom de fichier sécurisé basé sur le titre du film
-    $filename = $this->sanitizeFilename($filmTitle) . '.jpg';
-    
+    private function handleImageUploadMovies($file, $filmTitle) {
+        // Vérifier si un fichier a été uploadé
+        if (!isset($file) || $file['error'] === UPLOAD_ERR_NO_FILE) {
+            return null; // Pas de fichier uploadé
+        }
+        
+        // Vérifier les erreurs d'upload
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            throw new Exception("Erreur lors de l'upload du fichier");
+        }
+        
+        // Vérifier que c'est bien une image jpg
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mimeType = finfo_file($finfo, $file['tmp_name']);
+        finfo_close($finfo);
+        
+        if ($mimeType !== 'image/jpeg') {
+            throw new Exception("Le fichier doit être au format jpg");
+        }
+        
+        // Créer un nom de fichier sécurisé basé sur le titre du film
+        $filename = $this->sanitizeFilename($filmTitle) . '.jpg';
+        
 
-    // Définir le chemin de destination
-    $uploadDir = __DIR__ . '/../public/assets/covers/movies/';
-    $uploadPath = $uploadDir . $filename;
+        // Définir le chemin de destination
+        $uploadDir = __DIR__ . '/../public/assets/covers/movies/';
+        $uploadPath = $uploadDir . $filename;
+        
+        // Créer le dossier s'il n'existe pas
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+        
+        // Déplacer le fichier uploadé
+        if (!move_uploaded_file($file['tmp_name'], $uploadPath)) {
+            throw new Exception("Erreur lors de l'enregistrement du fichier");
+        }
+        
+        // Retourner le chemin relatif pour la base de données
+        return '/covers/movies/' . $filename;
+    }
+    private function handleImageUploadBooks($file, $bookTitle) {
+        // Vérifier si un fichier a été uploadé
+        if (!isset($file) || $file['error'] === UPLOAD_ERR_NO_FILE) {
+            return null; // Pas de fichier uploadé
+        }
+        
+        // Vérifier les erreurs d'upload
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            throw new Exception("Erreur lors de l'upload du fichier");
+        }
+        
+        // Vérifier que c'est bien une image jpg
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mimeType = finfo_file($finfo, $file['tmp_name']);
+        finfo_close($finfo);
+        
+        if ($mimeType !== 'image/jpeg') {
+            throw new Exception("Le fichier doit être au format jpg");
+        }
+        
+        // Créer un nom de fichier sécurisé basé sur le titre du film
+        $filename = $this->sanitizeFilename($bookTitle) . '.jpg';
+        
+
+        // Définir le chemin de destination
+        $uploadDir = __DIR__ . '/../public/assets/covers/books/';
+        $uploadPath = $uploadDir . $filename;
+        
+        // Créer le dossier s'il n'existe pas
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+        
+        // Déplacer le fichier uploadé
+        if (!move_uploaded_file($file['tmp_name'], $uploadPath)) {
+            throw new Exception("Erreur lors de l'enregistrement du fichier");
+        }
+        
+        // Retourner le chemin relatif pour la base de données
+        return '/covers/books/' . $filename;
+    }
+
+    private function sanitizeFilename($string) {
+        // Remplacer les espaces par des underscores
+        $string = str_replace(' ', '_', $string);
+        
+        // Supprimer les caractères spéciaux
+        $string = preg_replace('/[^A-Za-z0-9_\-]/', '', $string);
+        
+        // Limiter la longueur
+        $string = substr($string, 0, 100);
+        
+        return $string;
+    }
+
+
+
+/* =======================
+   AJAX - AJOUT RAPIDE
+======================= */
+
+public function addAuteurAjax()
+{
+    Auth::role(['admin', 'bibliothecaire']);
     
-    // Créer le dossier s'il n'existe pas
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
+    header('Content-Type: application/json');
+    
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        echo json_encode(['success' => false, 'message' => 'Méthode non autorisée']);
+        exit;
     }
     
-    // Déplacer le fichier uploadé
-    if (!move_uploaded_file($file['tmp_name'], $uploadPath)) {
-        throw new Exception("Erreur lors de l'enregistrement du fichier");
+    $nom = trim($_POST['nom'] ?? '');
+    $prenom = trim($_POST['prenom'] ?? '');
+    
+    if (empty($nom) || empty($prenom)) {
+        echo json_encode(['success' => false, 'message' => 'Nom et prénom requis']);
+        exit;
     }
     
-    // Retourner le chemin relatif pour la base de données
-    return '/covers/movies/' . $filename;
+    require __DIR__ . '/../models/Bd.php';
+    $bdModel = new Bd();
+    
+    try {
+        $id = $bdModel->createAuteur($nom, $prenom);
+        echo json_encode([
+            'success' => true,
+            'id' => $id,
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'fullName' => $prenom . ' ' . $nom
+        ]);
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
+    exit;
 }
-private function handleImageUploadBooks($file, $filmTitle) {
-    // Vérifier si un fichier a été uploadé
-    if (!isset($file) || $file['error'] === UPLOAD_ERR_NO_FILE) {
-        return null; // Pas de fichier uploadé
-    }
-    
-    // Vérifier les erreurs d'upload
-    if ($file['error'] !== UPLOAD_ERR_OK) {
-        throw new Exception("Erreur lors de l'upload du fichier");
-    }
-    
-    // Vérifier que c'est bien une image jpg
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mimeType = finfo_file($finfo, $file['tmp_name']);
-    finfo_close($finfo);
-    
-    if ($mimeType !== 'image/jpeg') {
-        throw new Exception("Le fichier doit être au format jpg");
-    }
-    
-    // Créer un nom de fichier sécurisé basé sur le titre du film
-    $filename = $this->sanitizeFilename($filmTitle) . '.jpg';
-    
 
-    // Définir le chemin de destination
-    $uploadDir = __DIR__ . '/../public/assets/covers/books/';
-    $uploadPath = $uploadDir . $filename;
+public function addGenreAjax()
+{
+    Auth::role(['admin', 'bibliothecaire']);
     
-    // Créer le dossier s'il n'existe pas
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
+    header('Content-Type: application/json');
+    
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        echo json_encode(['success' => false, 'message' => 'Méthode non autorisée']);
+        exit;
     }
     
-    // Déplacer le fichier uploadé
-    if (!move_uploaded_file($file['tmp_name'], $uploadPath)) {
-        throw new Exception("Erreur lors de l'enregistrement du fichier");
+    $nomGenre = trim($_POST['nom_genre'] ?? '');
+    
+    if (empty($nomGenre)) {
+        echo json_encode(['success' => false, 'message' => 'Nom du genre requis']);
+        exit;
     }
     
-    // Retourner le chemin relatif pour la base de données
-    return '/covers/books/' . $filename;
-}
-
-private function sanitizeFilename($string) {
-    // Remplacer les espaces par des underscores
-    $string = str_replace(' ', '_', $string);
+    require __DIR__ . '/../models/Bd.php';
+    $bdModel = new Bd();
     
-    // Supprimer les caractères spéciaux
-    $string = preg_replace('/[^A-Za-z0-9_\-]/', '', $string);
-    
-    // Limiter la longueur
-    $string = substr($string, 0, 100);
-    
-    return $string;
+    try {
+        $id = $bdModel->createGenre($nomGenre);
+        echo json_encode([
+            'success' => true,
+            'id' => $id,
+            'nom_genre' => $nomGenre
+        ]);
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
+    exit;
 }
 
 
 
+public function addRealisateurAjax()
+{
+    Auth::role(['admin', 'bibliothecaire']);
+    
+    header('Content-Type: application/json');
+    
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        echo json_encode(['success' => false, 'message' => 'Méthode non autorisée']);
+        exit;
+    }
+    
+    $nom = trim($_POST['nom'] ?? '');
+    $prenom = trim($_POST['prenom'] ?? '');
+    
+    if (empty($nom) || empty($prenom)) {
+        echo json_encode(['success' => false, 'message' => 'Nom et prénom requis']);
+        exit;
+    }
+    
+    require __DIR__ . '/../models/Bd.php';
+    $bdModel = new Bd();
+    
+    try {
+        $id = $bdModel->createRealisateur($nom, $prenom);
+        echo json_encode([
+            'success' => true,
+            'id' => $id,
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'fullName' => $prenom . ' ' . $nom
+        ]);
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
+    exit;
+}
 
-
-
-
-
+public function addActeurAjax()
+{
+    Auth::role(['admin', 'bibliothecaire']);
+    
+    header('Content-Type: application/json');
+    
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        echo json_encode(['success' => false, 'message' => 'Méthode non autorisée']);
+        exit;
+    }
+    
+    $nom = trim($_POST['nom'] ?? '');
+    $prenom = trim($_POST['prenom'] ?? '');
+    
+    if (empty($nom) || empty($prenom)) {
+        echo json_encode(['success' => false, 'message' => 'Nom et prénom requis']);
+        exit;
+    }
+    
+    require __DIR__ . '/../models/Bd.php';
+    $bdModel = new Bd();
+    
+    try {
+        $id = $bdModel->createActeur($nom, $prenom);
+        echo json_encode([
+            'success' => true,
+            'id' => $id,
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'fullName' => $prenom . ' ' . $nom
+        ]);
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
+    exit;
+}
 
 
 

@@ -48,7 +48,7 @@
             </a>
 
         <?php elseif ($role === 'bibliothecaire'): ?>
-            <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=bd" class="btn btnBD">
+            <a href="<?= BASE_PATH ?>/index.php?controller=bd" class="btn btnBD">
                 📚 BD
             </a>
 

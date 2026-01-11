@@ -8,6 +8,13 @@
 
 </head>
 
+
+
+
+
+
+<body>
+
 <header>
 
   <div class="header-top">
@@ -43,7 +50,7 @@
             </a>
 
         <?php elseif ($role === 'bibliothecaire'): ?>
-            <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=bd" class="btn btnBD">
+            <a href="<?= BASE_PATH ?>/index.php?controller=bd" class="btn btnBD">
                 📚 BD
             </a>
 
@@ -92,10 +99,6 @@
 
 </header>
 
-
-
-
-<body>
 <main>
 
     <h1 class="page-title">⭐ Mes favoris</h1>

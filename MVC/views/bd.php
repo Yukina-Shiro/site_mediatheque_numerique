@@ -16,6 +16,11 @@ $items = $items ?? [];
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/global.css">
 </head>
 
+
+
+
+<body>
+
 <header>
 
   <div class="header-top">
@@ -51,7 +56,7 @@ $items = $items ?? [];
             </a>
 
         <?php elseif ($role === 'bibliothecaire'): ?>
-            <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=bd" class="btn btnBD">
+            <a href="<?= BASE_PATH ?>/index.php?controller=bd" class="btn btnBD">
                 📚 BD
             </a>
 
@@ -100,8 +105,6 @@ $items = $items ?? [];
 
 </header>
 
-
-<body>
 <main>
 
 <div class="bd-container">
