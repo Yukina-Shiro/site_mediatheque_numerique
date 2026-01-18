@@ -61,6 +61,9 @@ ini_set('display_errors', 1);
                 📚 BD
             </a>
         <?php endif; ?>
+            <a href="<?= BASE_PATH ?>/index.php?controller=profile" class="btn btnBD">
+                👤 profile 
+            </a>
 
         <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=logout" class="btn btnLogout">
             Déconnexion

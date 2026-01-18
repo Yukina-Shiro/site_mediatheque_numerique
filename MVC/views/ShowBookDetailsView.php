@@ -61,6 +61,9 @@
                 📚 BD
             </a>
         <?php endif; ?>
+            <a href="<?= BASE_PATH ?>/index.php?controller=profile" class="btn btnBD">
+                👤 profile 
+            </a>
 
         <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=logout" class="btn btnLogout">
             Déconnexion
@@ -150,9 +153,16 @@
 
                 <!-- Boutons d'action -->
                 <div class="action-buttons">
-                    <button class="btn-primary">
-                        <span>📖</span> Lire
-                    </button>
+                    <form method="POST"
+                        action="<?= BASE_PATH ?>/index.php?controller=emprunt&action=add"
+                        style="display:inline;">
+                        
+                        <input type="hidden" name="id_livre" value="<?= $livre['id_livre'] ?>">
+                        
+                        <button type="submit" class="btn-primary">
+                            <span>📖</span> Emprunter
+                        </button>
+                    </form>
                     <form method="POST"
                         action="<?= BASE_PATH ?>/index.php?controller=favori&action=add"
                         style="display:inline;">

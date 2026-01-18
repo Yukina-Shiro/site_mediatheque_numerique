@@ -11,21 +11,31 @@
 <body>
 
 <header>
+
   <div class="header-top">
     <a href="<?= BASE_PATH ?>/index.php?controller=home" class="logo">
         <img src="<?= BASE_PATH ?>/assets/img/logo/GoonFlix.png" alt="Logo">
     </a>
 
+
+
+    <!-- ############ bouton a droites ################# -->
+
     <div class="user-actions">
+
     <?php if (!isset($_SESSION['user'])): ?>
+
         <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=login" class="btn connexion">
             Connexion
         </a>
         <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=register" class="btn inscription">
             Inscription
         </a>
+
     <?php else: ?>
+
         <?php $role = $_SESSION['user']['role']; ?>
+
         <?php if ($role === 'utilisateur'): ?>
             <a href="<?= BASE_PATH ?>/index.php?controller=favori" class="btn btnFavoris">
                 ❤ Favoris
@@ -33,10 +43,12 @@
             <a href="<?= BASE_PATH ?>/index.php?controller=liste" class="btn btnList">
                 ➕ Ma liste
             </a>
+
         <?php elseif ($role === 'bibliothecaire'): ?>
             <a href="<?= BASE_PATH ?>/index.php?controller=bd" class="btn btnBD">
                 📚 BD
             </a>
+
         <?php elseif ($role === 'admin'): ?>
             <a href="<?= BASE_PATH ?>/index.php?controller=admin&action=users" class="btn btnUsers">
                 👥 Users
@@ -45,11 +57,21 @@
                 📚 BD
             </a>
         <?php endif; ?>
+            <a href="<?= BASE_PATH ?>/index.php?controller=profile" class="btn btnBD">
+                👤 profile 
+            </a>
+
         <a href="<?= BASE_PATH ?>/index.php?controller=auth&action=logout" class="btn btnLogout">
             Déconnexion
         </a>
+
     <?php endif; ?>
+
     </div>
+
+
+
+
 
     <div class="menu-toggle" id="menu-toggle">
       <span></span>
@@ -58,9 +80,12 @@
     </div>
   </div>
 
-  <form class="search-header" method="GET" action="<?= BASE_PATH ?>/index.php">
+
+
+  <form class="search-header" method="GET" action="../public/index.php">
     <input type="text" name="searchTerm" placeholder="Rechercher...">
     <input type="hidden" name="controller" value="search">
+
   </form>
 
   <nav id="nav">
@@ -69,6 +94,7 @@
     <a href="<?= BASE_PATH ?>/index.php?controller=selection">Sélection</a>
     <a href="<?= BASE_PATH ?>/index.php?controller=catalogue">Catalogue</a>
   </nav>
+
 </header>
 
 <main>

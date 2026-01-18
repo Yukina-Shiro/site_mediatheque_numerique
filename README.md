@@ -2,7 +2,7 @@
 
 ## ⚠️ Attention
 
-Avant de lancer le projet :
+Avant de lancer le projet (local):
 
 1. Importer la base de données  
    - Le fichier se trouve dans : `/SQL/BdSaeR307.sql`  
@@ -17,3 +17,45 @@ http://localhost:PORT/chemin_du_projet/MVC/public/index.php
 
 Exemple (chez moi sur mac) :
 http://localhost:8888/sae-s307-sql/MVC/public/index.php
+
+
+modifier le sqlConnect present dans : /models/sqlConnect.php
+
+
+
+utilisateurs:
+
+-admin:
+   id : reda@gmail.com 
+   mdp : 1234
+   
+   id : nguyen@gmail.com
+   mdp : 1234
+   
+bibliothecaire :
+
+    id :  enora@gmail.com
+    mdp : 1234    
+    
+    id :  userB@gmail.com
+    mdp : 1234
+    
+    
+user :
+
+    id : user1@gmail.com
+    mdp : 1234
+    
+    id : user2@gmail.com
+    mdp : 1234    
+    
+    id : user3@gmail.com
+    mdp : 1234
+    
+    
+banni : 
+    id : tom@gmail.com   
+    mdp : 1234 
+    
+
+
