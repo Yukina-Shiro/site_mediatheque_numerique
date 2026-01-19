@@ -1,8 +1,12 @@
 # SAE S307 – SQL
 
+Lien vers le drive (documents):
+[Lien vers le drive](https://drive.google.com/drive/folders/19cMb6tcE8xic5V6kS78ZHXgJ9MKEjNJI?usp=sharing)
+
 ## ⚠️ Attention
 
-Avant de lancer le projet (local):
+
+##Avant de lancer le projet (local):
 
 1. Importer la base de données  
    - Le fichier se trouve dans : `/SQL/saeS307.sql`  
@@ -21,11 +25,14 @@ http://localhost:8888/sae-s307-sql/MVC/public/index.php
 
 modifier le sqlConnect present dans : /models/sqlConnect.php
 
+##Avant de lancer le projet (filezilla):
+
 
 
 utilisateurs:
 
 -admin:
+
    id : reda@gmail.com 
    mdp : 1234
    
@@ -54,6 +61,7 @@ user :
     
     
 banni : 
+
     id : tom@gmail.com   
     mdp : 1234 
     
