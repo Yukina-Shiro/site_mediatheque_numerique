@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:8889
--- Généré le : dim. 11 jan. 2026 à 14:51
+-- Généré le : sam. 17 jan. 2026 à 17:02
 -- Version du serveur : 8.0.40
 -- Version de PHP : 8.3.14
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `saeR307`
+-- Base de données : `saeS307`
 --
 
 -- --------------------------------------------------------
@@ -65,6 +65,7 @@ INSERT INTO `Acteur` (`id_acteur`, `nom`, `prenom`) VALUES
 (49, 'Gosling', 'Ryan'),
 (37, 'Guillermo', 'Actor'),
 (60, 'GuillermoD', 'Actor'),
+(64, 'halim', 'reda'),
 (5, 'Hanks', 'Tom'),
 (3, 'Hardy', 'Tom'),
 (29, 'Hepburn', 'Audrey'),
@@ -170,6 +171,7 @@ INSERT INTO `Auteur` (`id_auteur`, `nom`, `prenom`) VALUES
 (5, 'Sapkowski', 'Andrzej'),
 (56, 'Saramago', 'Jose'),
 (40, 'Sartre', 'Jean-Paul'),
+(62, 'saunier', 'enora'),
 (48, 'Scott', 'Ridley'),
 (24, 'Shelley', 'Mary'),
 (49, 'Spielberg', 'Steven'),
@@ -180,6 +182,54 @@ INSERT INTO `Auteur` (`id_auteur`, `nom`, `prenom`) VALUES
 (33, 'Welsh', 'Irvine'),
 (25, 'Woolf', 'Virginia'),
 (45, 'Zafon', 'Carlos Ruiz');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `Emprunt`
+--
+
+CREATE TABLE `Emprunt` (
+  `id_emprunt` int NOT NULL,
+  `id_utilisateur` int NOT NULL,
+  `id_livre` int NOT NULL,
+  `date_emprunt` datetime DEFAULT CURRENT_TIMESTAMP,
+  `date_retour_prevue` datetime NOT NULL,
+  `date_retour_effective` datetime DEFAULT NULL,
+  `statut` enum('en_cours','rendu','en_retard') DEFAULT 'en_cours'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Déchargement des données de la table `Emprunt`
+--
+
+INSERT INTO `Emprunt` (`id_emprunt`, `id_utilisateur`, `id_livre`, `date_emprunt`, `date_retour_prevue`, `date_retour_effective`, `statut`) VALUES
+(1, 62, 5, '2026-01-16 13:11:54', '2026-01-30 00:00:00', '2026-01-16 00:00:00', 'rendu'),
+(2, 62, 30, '2026-01-16 13:12:56', '2026-01-30 00:00:00', '2026-01-16 00:00:00', 'rendu'),
+(3, 62, 3, '2026-01-16 13:19:10', '2025-02-15 00:00:00', '2026-01-16 00:00:00', 'rendu'),
+(4, 62, 3, '2026-01-16 13:23:18', '2026-01-30 00:00:00', '2026-01-16 00:00:00', 'rendu'),
+(5, 68, 3, '2026-01-16 14:04:22', '2026-01-30 00:00:00', NULL, 'en_cours');
+
+--
+-- Déclencheurs `Emprunt`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_check_retard` BEFORE UPDATE ON `Emprunt` FOR EACH ROW BEGIN
+    IF NEW.statut = 'en_cours' AND NEW.date_retour_effective IS NULL 
+       AND CURRENT_TIMESTAMP > NEW.date_retour_prevue THEN
+        SET NEW.statut = 'en_retard';
+    END IF;
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trg_set_date_retour` BEFORE INSERT ON `Emprunt` FOR EACH ROW BEGIN
+    IF NEW.date_retour_prevue IS NULL THEN
+        SET NEW.date_retour_prevue = DATE_ADD(NEW.date_emprunt, INTERVAL 15 DAY);
+    END IF;
+END
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -195,7 +245,7 @@ CREATE TABLE `Evaluation` (
   `note` int DEFAULT NULL,
   `critique` text,
   `date_evaluation` datetime DEFAULT CURRENT_TIMESTAMP
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `Evaluation`
@@ -214,7 +264,8 @@ INSERT INTO `Evaluation` (`id_evaluation`, `id_utilisateur`, `type_ressource`, `
 (188, 63, 'film', 13, 3, 'vraient le big boss', '2026-01-11 15:32:44'),
 (189, 64, 'livre', 44, 4, 'j\'aime trop ce livre', '2026-01-11 15:33:27'),
 (190, 64, 'livre', 24, 1, 'je lai acheter en croyant que sa parlerai de epstein', '2026-01-11 15:34:31'),
-(191, 64, 'livre', 5, 1, 'mon last wish est de me faire rembourser', '2026-01-11 15:35:43');
+(191, 64, 'livre', 5, 1, 'mon last wish est de me faire rembourser', '2026-01-11 15:35:43'),
+(192, 59, 'film', 66, 5, 'Digne sucesseur de pipi, du grand art', '2026-01-16 14:08:39');
 
 --
 -- Déclencheurs `Evaluation`
@@ -247,8 +298,10 @@ CREATE TABLE `Favoris` (
 --
 
 INSERT INTO `Favoris` (`id_utilisateur`, `type_ressource`, `id_ressource`, `date_ajout`) VALUES
+(59, 'livre', 5, '2026-01-15 15:11:55'),
 (59, 'film', 8, '2026-01-11 14:35:19'),
-(62, 'film', 32, '2026-01-11 15:30:12');
+(62, 'film', 32, '2026-01-11 15:30:12'),
+(68, 'film', 16, '2026-01-16 14:03:47');
 
 -- --------------------------------------------------------
 
@@ -338,7 +391,8 @@ INSERT INTO `Film` (`id_film`, `titre`, `synopsis`, `infos_techniques`, `annee_p
 (57, 'The Wizard', 'Documentaire explorant l’impact de la magie et de l’illusion sur la culture contemporaine.', 'Scénario : — | Photographie : Numérique | Musique : — | Production : Indépendante | Tournage : Numérique | Montage : —', '2019', 'Documentaire', 'USA', 'Anglais', 'Français', 1, 'covers/movies/The_Wizard.jpg', 'https://www.youtube.com/watch?v=b5W9t62t10I', 90, 0, 1),
 (58, 'The Handmaiden', 'Une jeune femme devient la servante d’une riche héritière japonaise dans une machination aux multiples retournements.', 'Scénario : Park Chan-wook, Jeong Seo-kyeong | Photographie : Chung Chung-hoon | Musique : Jo Yeong-wook | Production : Moho Film | Tournage : Numérique | Montage : Kim Sang-bum', '2016', 'Thriller', 'Corée', 'Coréen', 'Français', 0, 'covers/movies/The_Handmaiden.jpg', 'https://www.youtube.com/watch?v=whldChqCsYk', 144, 16, 1),
 (59, 'Hotel Rwanda', 'Pendant le génocide rwandais, un hôtelier sauve des centaines de réfugiés au péril de sa vie.', 'Scénario : Keir Pearson, Terry George | Photographie : Mirosław Baszak | Musique : Rupert Gregson-Williams | Production : Lions Gate Films | Tournage : 35 mm | Montage : Naomi Geraghty', '2004', 'Historique', 'UK', 'Anglais', 'Français', 0, 'covers/movies/Hotel_Rwanda.jpg', 'https://www.youtube.com/watch?v=2x8UzELvKlY', 121, 12, 1),
-(60, 'Mulholland Drive', 'À Hollywood, une femme amnésique et une actrice en devenir plongent dans une enquête onirique et troublante.', 'Scénario : David Lynch | Photographie : Peter Deming | Musique : Angelo Badalamenti | Production : StudioCanal | Tournage : Numérique | Montage : Mary Sweeney', '2001', 'Mystère', 'USA', 'Anglais', 'Français', 0, 'covers/movies/Mulholland_Drive.jpg', 'https://www.youtube.com/watch?v=jbZJ487oJlY', 147, 16, 1);
+(60, 'Mulholland Drive', 'À Hollywood, une femme amnésique et une actrice en devenir plongent dans une enquête onirique et troublante.', 'Scénario : David Lynch | Photographie : Peter Deming | Musique : Angelo Badalamenti | Production : StudioCanal | Tournage : Numérique | Montage : Mary Sweeney', '2001', 'Mystère', 'USA', 'Anglais', 'Français', 0, 'covers/movies/Mulholland_Drive.jpg', 'https://www.youtube.com/watch?v=jbZJ487oJlY', 147, 16, 1),
+(66, 'lamour fou', 'test', 'test', '2005', 'amour', 'Maroc', 'france', 'francais', 1, '/covers/movies/CACA.jpg', '', 50, 12, 1);
 
 -- --------------------------------------------------------
 
@@ -418,7 +472,8 @@ INSERT INTO `FilmActeur` (`id_film`, `id_acteur`, `role_nom`) VALUES
 (57, 37, 'Docu Narrator'),
 (58, 52, 'Sook-hee'),
 (59, 38, 'Paul Rusesabagina'),
-(60, 1, 'Betty Elms');
+(60, 1, 'Betty Elms'),
+(66, 64, NULL);
 
 -- --------------------------------------------------------
 
@@ -498,7 +553,8 @@ INSERT INTO `FilmGenre` (`id_film`, `id_genre`) VALUES
 (57, 15),
 (58, 12),
 (59, 9),
-(60, 13);
+(60, 13),
+(66, 24);
 
 -- --------------------------------------------------------
 
@@ -576,7 +632,8 @@ INSERT INTO `FilmRealisateur` (`id_film`, `id_realisateur`) VALUES
 (57, 8),
 (58, 13),
 (59, 5),
-(60, 1);
+(60, 1),
+(66, 26);
 
 -- --------------------------------------------------------
 
@@ -606,6 +663,7 @@ INSERT INTO `Genre` (`id_genre`, `nom_genre`) VALUES
 (9, 'Historique'),
 (7, 'Horreur'),
 (20, 'Jeunesse'),
+(24, 'liquide'),
 (13, 'Mystère'),
 (17, 'Nouvelles'),
 (18, 'Philosophie'),
@@ -892,6 +950,7 @@ INSERT INTO `Realisateur` (`id_realisateur`, `nom`, `prenom`) VALUES
 (18, 'Gillian', 'Test2'),
 (19, 'Gonzalez', 'Test3'),
 (17, 'Goria', 'Test'),
+(26, 'halim', 'reda'),
 (25, 'halim', 'ryad'),
 (6, 'Hitchcock', 'Alfred'),
 (3, 'Iñárritu', 'Alejandro'),
@@ -932,14 +991,15 @@ CREATE TABLE `Utilisateur` (
 --
 
 INSERT INTO `Utilisateur` (`id_utilisateur`, `nom`, `prenom`, `email`, `mot_de_passe`, `role`, `date_inscription`, `banni`) VALUES
-(59, 'halim', 'reda', 'reda@gmail.com', '$2y$10$sXiCueIf0HE7CJ9IlsX2a.SUNPLzk4zY746jFqRy4CshGsGKZYqee', 'admin', '2026-01-05 11:19:17', 0),
-(60, 'payan', 'tom', 'tom@gmail.com', '$2y$10$dokqdvUNYbTGzeKEpVcP5OFZbdjrXFdFekzPNGDi5sLJmRUJ8mZVO', 'bibliothecaire', '2026-01-06 08:40:30', 1),
-(61, 'caca', 'pipi', 'caca@gmail.com', '$2y$10$n3jeY8LISexeei7Y0qUiv.8DEoLdb1C02dRBGmcpYwb2LueWCjNQW', 'utilisateur', '2026-01-06 09:39:43', 0),
+(59, 'halim', 'reda', 'reda@gmail.com', '$2y$10$myVvsZPRCo20jxulq7TXU.xIwPDSB22JZ4NnJQvdhHDqIFOwIaGW6', 'admin', '2026-01-05 11:19:17', 0),
+(60, 'payan', 'tom', 'tom@gmail.com', '$2y$10$dokqdvUNYbTGzeKEpVcP5OFZbdjrXFdFekzPNGDi5sLJmRUJ8mZVO', 'utilisateur', '2026-01-06 08:40:30', 1),
 (62, 'user', 'user', 'user1@gmail.com', '$2y$10$v2D1SifEoaib5e1hoaA9eOHejaNu05RmuRbhrqavngtrTRH1OOjBi', 'utilisateur', '2026-01-11 15:28:17', 0),
 (63, 'user2', 'user2', 'user2@gmail.com', '$2y$10$Xaju7xh57WIRCZTMd1J/t./ih/Fbjn4YdnjoKCe9J1nIfmNRpV81u', 'utilisateur', '2026-01-11 15:30:29', 0),
 (64, 'user3', 'user3', 'user3@gmail.com', '$2y$10$QkfjHw25Y/klWzbrFg3V7uqoVjpsHYE7/IhsAWU/m3kli4J2Km3EK', 'utilisateur', '2026-01-11 15:32:59', 0),
 (65, 'nguyen', 'Thanh-Phuong', 'nguyen@gmail.com', '$2y$10$nuTjuOqedr09167N1Y8VPey0mL4Y8aBXl2C8iMFyA8qrUETI.4PYq', 'admin', '2026-01-11 15:37:48', 0),
-(66, 'userB', 'userB', 'userB@gmail.com', '$2y$10$wJAw0AQGQUlxTqAdvIWKvexh244IgVY43cB.sSTdNPqCq1maFHX12', 'bibliothecaire', '2026-01-11 15:39:08', 0);
+(66, 'userB', 'userB', 'userB@gmail.com', '$2y$10$wJAw0AQGQUlxTqAdvIWKvexh244IgVY43cB.sSTdNPqCq1maFHX12', 'bibliothecaire', '2026-01-11 15:39:08', 0),
+(67, 'saunier', 'enora', 'enora@gmail.com', '$2y$10$XnPnbhmy64uZmrZ9iSa/q./XwrgkzP.ja9yoYwwxiiLu07di1VXzC', 'bibliothecaire', '2026-01-15 08:02:46', 0),
+(68, 'test', 'test', 'test@gmail.com', '$2y$10$pytw.RQnQndsZdx48znOru3YEKURKV.VamkkhsKT3ZRy6pi22ShtK', 'utilisateur', '2026-01-16 13:24:09', 0);
 
 --
 -- Index pour les tables déchargées
@@ -959,6 +1019,15 @@ ALTER TABLE `Auteur`
   ADD PRIMARY KEY (`id_auteur`),
   ADD UNIQUE KEY `nom` (`nom`,`prenom`),
   ADD KEY `idx_auteur_nom` (`nom`);
+
+--
+-- Index pour la table `Emprunt`
+--
+ALTER TABLE `Emprunt`
+  ADD PRIMARY KEY (`id_emprunt`),
+  ADD KEY `idx_emprunt_utilisateur` (`id_utilisateur`),
+  ADD KEY `idx_emprunt_livre` (`id_livre`),
+  ADD KEY `idx_emprunt_statut` (`statut`);
 
 --
 -- Index pour la table `Evaluation`
@@ -1067,53 +1136,66 @@ ALTER TABLE `Utilisateur`
 -- AUTO_INCREMENT pour la table `Acteur`
 --
 ALTER TABLE `Acteur`
-  MODIFY `id_acteur` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
+  MODIFY `id_acteur` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
 
 --
 -- AUTO_INCREMENT pour la table `Auteur`
 --
 ALTER TABLE `Auteur`
-  MODIFY `id_auteur` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
+  MODIFY `id_auteur` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
+
+--
+-- AUTO_INCREMENT pour la table `Emprunt`
+--
+ALTER TABLE `Emprunt`
+  MODIFY `id_emprunt` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT pour la table `Evaluation`
 --
 ALTER TABLE `Evaluation`
-  MODIFY `id_evaluation` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_evaluation` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=193;
 
 --
 -- AUTO_INCREMENT pour la table `Film`
 --
 ALTER TABLE `Film`
-  MODIFY `id_film` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `id_film` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
 
 --
 -- AUTO_INCREMENT pour la table `Genre`
 --
 ALTER TABLE `Genre`
-  MODIFY `id_genre` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id_genre` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT pour la table `Livre`
 --
 ALTER TABLE `Livre`
-  MODIFY `id_livre` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `id_livre` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
 
 --
 -- AUTO_INCREMENT pour la table `Realisateur`
 --
 ALTER TABLE `Realisateur`
-  MODIFY `id_realisateur` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id_realisateur` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT pour la table `Utilisateur`
 --
 ALTER TABLE `Utilisateur`
-  MODIFY `id_utilisateur` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
+  MODIFY `id_utilisateur` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69;
 
 --
 -- Contraintes pour les tables déchargées
 --
+
+--
+-- Contraintes pour la table `Emprunt`
+--
+ALTER TABLE `Emprunt`
+  ADD CONSTRAINT `emprunt_ibfk_1` FOREIGN KEY (`id_utilisateur`) REFERENCES `Utilisateur` (`id_utilisateur`) ON DELETE CASCADE,
+  ADD CONSTRAINT `emprunt_ibfk_2` FOREIGN KEY (`id_livre`) REFERENCES `Livre` (`id_livre`) ON DELETE CASCADE;
 
 --
 -- Contraintes pour la table `Evaluation`

@@ -5,7 +5,7 @@
 Avant de lancer le projet (local):
 
 1. Importer la base de données  
-   - Le fichier se trouve dans : `/SQL/BdSaeR307.sql`  
+   - Le fichier se trouve dans : `/SQL/saeS307.sql`  
    - Importez-le dans votre SGBD (phpMyAdmin, MySQL, etc.)
 
 2. Lancer le site  
@@ -34,7 +34,7 @@ utilisateurs:
    
 bibliothecaire :
 
-    id :  enora@gmail.com
+    id : enora@gmail.com
     mdp : 1234    
     
     id :  userB@gmail.com
